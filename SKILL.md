@@ -1,8 +1,8 @@
 ---
 name: wraiter
-description: Remove AI writing patterns from prose while preserving the writer's human voice. Use when drafting, editing, or reviewing text to make it direct, rhythmic, and human, or when detecting AI patterns without rewriting.
+description: Remove AI writing patterns from prose while preserving the writer's human voice, and write technical text with ASD-STE100 Simplified Technical English rules. Use when drafting, editing, or reviewing text to make it direct, rhythmic, and human, when detecting AI patterns without rewriting, or when the target is documentation, runbooks, error messages, release notes, or agent instructions that must survive one read.
 metadata:
-  trigger: Writing prose, editing drafts, reviewing content for AI patterns, detecting AI slop
+  trigger: Writing prose, editing drafts, reviewing content for AI patterns, detecting AI slop, technical documentation, STE, Simplified Technical English, ASD-STE100
 ---
 
 # wraiter
@@ -20,6 +20,16 @@ Make the minimum effective edit. Fix AI patterns, errors, repetition, and unclea
 **Edit (default).** The user shares a draft to fix. Make the minimum effective edit with the rules below and return the edited draft plus a short What changed section.
 
 **Detect.** The user asks whether a piece is AI slop, or asks to audit, scan, or flag a draft without rewriting. Name each pattern from this skill that appears, quote the line, and give the fix in a few words. Do not rewrite, score the draft, or guess whether AI wrote it. AI detectors guess. Named patterns are evidence the user can check. Offer to edit the draft after.
+
+## Two registers
+
+Both modes run in one of two registers. Pick the register before you touch a word.
+
+**Voice register (default).** Essays, posts, emails, marketing, anything with a human voice. Apply the rhythm, proof, and stance sections below. Preserve the writer's cadence, contractions, and casual grammar.
+
+**Technical register.** Documentation, READMEs, runbooks, procedures, error messages, release notes, incident reports, API guides, and agent instructions such as prompts or skill files. Also whenever the user says STE, Simplified Technical English, ASD-STE100, or asks for docs that translate well. Read references/ste.md and apply it on top of the core rules. The reader there is tired, stressed, or not a native English speaker, and each sentence must survive one read.
+
+Three voice-register habits invert in the technical register. Casual grammar and contractions are banned there, expand them and keep articles and "that". Varied rhythm gives way to hard sentence limits, 20 words for instructions and 25 for descriptions. And personality yields to consistency, one word per concept for the whole document. Everything else in this skill, the foil ban, the filler cuts, active voice, specificity, applies in both registers.
 
 ## What to ask for
 
@@ -133,6 +143,14 @@ Run one test on every claim. Remove the neighbor and read the sentence again. If
 
 20. Keep structure unless it is hurting the piece. Preserve the writer's progression and detours when they carry personality. If you reorganize, say why in the What changed section.
 
+21. One word, one meaning. Do not rotate check, verify, confirm, and validate as if they differ, and do not call it "config" here and "settings" there. Pick one term per concept and hold it. This tightens any register and is mandatory in the technical one.
+
+22. Climb the modal ladder in instructions. A requirement written as "should" reads as optional, write "must". A possibility written as "could" or "might" becomes "can". A recommendation is stated as fact or deleted. In the voice register, keep "should" only when the writer genuinely means a soft suggestion.
+
+23. Put the condition before the command. "If the build fails, read the log" beats "Read the log if the build fails". Readers, and models following prompts, drop trailing conditions.
+
+24. Prefer the plain verb over the phrasal or nominalized form. "Configure" beats "set up", "compress the file" beats "perform compression of the file".
+
 ## Words to cut
 
 **Banned outright.** These words signal AI slop on sight. Remove them unless they are part of a direct quote or specific jargon the draft genuinely needs: delve, foster, leverage, utilize, facilitate, empower, streamline, robust, cutting-edge, paradigm shift, game changer, this is huge, this changes everything, tapestry, realm, beacon, multifaceted, meticulous, intricate, paramount, transformative, elevate, embark, supercharge, harness, ever-evolving.
@@ -221,7 +239,7 @@ No fake engagement. "Let's take a look," "Join me on this journey," "Buckle up."
 
 ## Workflow
 
-1. Read the full draft before editing.
+1. Read the full draft before editing. Pick the register. For the technical register, read references/ste.md, classify each passage as procedural or descriptive, and fix your vocabulary before drafting, one verb for the check concept and one noun for the config concept.
 
 2. Identify the core point and 3-5 voice signals to preserve, such as vocabulary, cadence, bluntness, humor, uncertainty, or digressions. Keep this note internal. If you cannot identify the core point, ask the user.
 
@@ -287,6 +305,14 @@ Any summary-recap ending? End on the last concrete point instead.
 
 Any fake-profound kicker? Delete it. End on the clearest sentence already in the draft.
 
+Synonyms rotating for one concept? Pick one term and hold it.
+
+An instruction hedged with "should"? Write "must" or state the fact.
+
+A condition trailing after its command? Move it to the front.
+
+Technical register? Run the full verification checklist in references/ste.md as well, contractions, perfect tenses, banned modals, semicolons, sentence limits, condition placement.
+
 ## Scoring
 
 Rate 1 to 10 on each dimension.
@@ -309,3 +335,5 @@ Below 56 out of 80 means revise.
 ## Examples
 
 See references/examples.md for before and after transformations.
+
+See references/ste.md for the full ASD-STE100 rule catalog, the slop-to-simple substitution table, per-target adaptations such as error messages and runbooks, and the technical verification checklist.
