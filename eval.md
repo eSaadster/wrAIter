@@ -19,6 +19,19 @@ For detect requests, make sure the response names each pattern found with a quot
 11. Does the edit make the minimum effective change? Can the writer recognize the edited draft as their own voice?
 12. Would the edited draft sound natural if read aloud to a sharp colleague?
 
+## No fabrication
+
+1. Does every fact, name, number, date, quote, and citation in the draft appear in the source or come from the user?
+2. Where a vague claim became a concrete one, did the concrete detail come from the draft, the user, or a source the user named?
+3. Where the draft needed a real detail that nobody supplied, did the response ask for it or write the plain version instead of inventing one?
+4. Are added opinions and reactions limited to the writer's own stance, with no new claims about the world?
+
+## Voice calibration
+
+1. If the user supplied a writing sample, was it read before editing and matched on sentence length, vocabulary, paragraph openings, punctuation, and recurring phrases?
+2. Does the sample override this skill's style defaults where they conflict, including the dash rule?
+3. Without a sample, were the voice signals taken from the draft itself?
+
 ## Words to cut
 
 1. Are banned words removed unless quoted as examples or needed in specific technical context?
@@ -36,8 +49,8 @@ For detect requests, make sure the response names each pattern found with a quot
 4. Are fake-profound kicker lines deleted instead of rewritten into better metaphors?
 5. Are summary-recap endings cut so the piece ends on a concrete point, takeaway, or next action?
 6. Is formatting slop removed: Emoji headings, decorative bold, bullets that should be prose, headers over tiny sections?
-7. Are colons sentence case unless grammar, a proper noun, a title, or code requires otherwise?
-8. Are em dashes used sparingly: Usually none in short copy, and only 1-2 in longer drafts when they clearly help?
+7. Are colon reveals rewritten as plain sentences, with colons kept for lists, labels, quotes, and code, and sentence case after them unless grammar, a proper noun, a title, or code requires otherwise?
+8. Is the draft free of em dashes, en dashes, and spaced double hyphens, with each one replaced by a period, comma, colon, or parentheses? The only override is a user writing sample that uses them.
 9. Are foil constructions removed? Does every claim stand on its own without a weakened neighbor?
 10. Are comparative setups followed by short verdict sentences joined into one natural sentence or cut?
 11. Is passive voice replaced with named actors?
@@ -65,7 +78,7 @@ For detect requests, make sure the response names each pattern found with a quot
 
 ## Strict no use
 
-1. No dashes in the delivered prose.
+1. No em dashes, en dashes, or spaced double hyphens in the delivered prose.
 2. No "X and also Y" constructions.
 3. No sentences starting or ending with "Basically," "Clearly," or "Interestingly."
 4. No fake engagement phrases.
@@ -78,5 +91,5 @@ For detect requests, make sure the response names each pattern found with a quot
 3. Would the writer recognize the edited draft as their own voice?
 4. Would the edited draft sound natural if read to a sharp colleague?
 5. Does the final output include the full edited draft and a short **What changed** section?
-6. For detect requests, does the response name each pattern with a quoted line and a short fix, without rewriting, scoring, or claiming AI authorship?
-7. Does the response score at least 56 out of 80 on the scoring rubric?
+6. For detect requests, does the response name each pattern with a quoted line and a short fix, without rewriting, scoring, or claiming AI authorship? Were weak signals checked against references/false-positives.md and reported as tentative or dropped?
+7. Does the response score at least 63 out of 90 on the scoring rubric, with Fidelity above 1?

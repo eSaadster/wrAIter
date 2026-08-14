@@ -338,4 +338,4 @@ Pattern. Clusters of dashes in a single paragraph. Problem. Decorative rhythm.
 
 Pattern. Dashes used as a pause when a comma or period would be clearer. Problem. The dash is doing hesitation work.
 
-In short copy, use none. In longer drafts, 1-2 are fine if they clearly beat commas, periods, or parentheses. Remove clusters and decorative dashes.
+Deliver no em dash (U+2014), no en dash (U+2013), and no spaced double hyphen. Replace each in this order of preference, a period when the clause stands alone, a comma for a tight aside, a colon when what follows explains what came before, parentheses for a true aside, or a restructured sentence. Hyphens inside compound words stay, and en dashes in numeric ranges become hyphens. One override exists, a user writing sample that uses dashes, in which case match the sample's rate.

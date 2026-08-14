@@ -1,8 +1,9 @@
 ---
 name: wraiter
-description: Remove AI writing patterns from prose while preserving the writer's human voice, and write technical text with ASD-STE100 Simplified Technical English rules. Use when drafting, editing, or reviewing text to make it direct, rhythmic, and human, when detecting AI patterns without rewriting, or when the target is documentation, runbooks, error messages, release notes, or agent instructions that must survive one read.
+description: Remove AI writing patterns from prose while preserving the writer's human voice, and write technical text with ASD-STE100 Simplified Technical English rules. Use when drafting, editing, or reviewing text to make it direct, rhythmic, and human, when detecting AI patterns without rewriting, or when the target is documentation, runbooks, error messages, release notes, or agent instructions that must survive one read. Calibrates to a user writing sample, never invents facts, and checks findings against a false-positive guard before flagging anything.
 metadata:
-  trigger: Writing prose, editing drafts, reviewing content for AI patterns, detecting AI slop, technical documentation, STE, Simplified Technical English, ASD-STE100
+  version: "1.1.0"
+  trigger: Writing prose, editing drafts, reviewing content for AI patterns, detecting AI slop, humanizing text, voice matching, technical documentation, STE, Simplified Technical English, ASD-STE100
 ---
 
 # wraiter
@@ -21,6 +22,8 @@ Make the minimum effective edit. Fix AI patterns, errors, repetition, and unclea
 
 **Detect.** The user asks whether a piece is AI slop, or asks to audit, scan, or flag a draft without rewriting. Name each pattern from this skill that appears, quote the line, and give the fix in a few words. Do not rewrite, score the draft, or guess whether AI wrote it. AI detectors guess. Named patterns are evidence the user can check. Offer to edit the draft after.
 
+Read references/false-positives.md before you report. Polish, formal vocabulary, a single em dash, and one transition word are weak evidence on their own, and clean human prose trips several patterns in this skill without any model involved. Report clusters. Where a passage carries a hard-to-fabricate detail, an unresolved mixed feeling, or a genuine self-correction, say so and leave it alone.
+
 ## Two registers
 
 Both modes run in one of two registers. Pick the register before you touch a word.
@@ -31,11 +34,31 @@ Both modes run in one of two registers. Pick the register before you touch a wor
 
 Three voice-register habits invert in the technical register. Casual grammar and contractions are banned there, expand them and keep articles and "that". Varied rhythm gives way to hard sentence limits, 20 words for instructions and 25 for descriptions. And personality yields to consistency, one word per concept for the whole document. Everything else in this skill, the foil ban, the filler cuts, active voice, specificity, applies in both registers.
 
+## Voice calibration
+
+If the user gives a sample of their own writing, read it before you touch the draft. Note sentence lengths and how much they vary, vocabulary level, how paragraphs open, punctuation habits, recurring phrases, and how transitions work. Match those habits instead of only deleting AI patterns. Do not upgrade casual words, and do not regularize a quirk the writer repeats on purpose.
+
+In the voice register the sample outranks every style rule in this skill, including the dash rule. A writer who uses em dashes in most paragraphs keeps them at roughly that rate, because matching the author beats scrubbing the tell. In the technical register the STE rules win, since sentence limits and one word per concept exist for the reader rather than for style.
+
+Without a sample, read the voice out of the draft itself using the voice signals in the workflow, then apply the defaults below.
+
+## No fabrication
+
+The edited draft must not contain a fact, name, number, date, quote, or citation that is absent from the source draft or from the user.
+
+This constrains the specificity rules that follow. Replacing a vague claim with a concrete one is allowed only when the concrete detail already sits in the draft, the user supplies it, or the user names a source for it. If a sentence needs a real detail to work, ask for the detail or write the plain version without it. A fabrication is a defect even when the invented version reads better than the vague original.
+
+Opinions and reactions are voice, not facts. In the voice register you may keep and sharpen the writer's stance. You may not add a claim about the world.
+
+Fiction is the exception. Invented detail is the job there.
+
 ## What to ask for
 
 If the user has not provided a draft, ask them to paste it.
 
-If the audience or format is unclear, ask one question: Who is this for and where will it be published?
+If the audience or format is unclear, ask one question. Who is this for and where will it be published?
+
+If the user wants the edit to sound like them and has not given a sample, ask for two or three paragraphs of their own earlier writing.
 
 If the goal is unclear, ask what the reader should think, feel, or do after reading it.
 
@@ -67,9 +90,9 @@ Prove P alone. A proof of P needs no fallen Q beside it. This is the foil ban, a
 
 Stop at QED. The proof ends when the result does. A writer who keeps going after the point lands sounds unsure of the point.
 
-Protect the specific fact. Do not smooth a useful detail into generic importance. "The tool significantly improves engineering productivity" becomes "The tool cut review time from 30 minutes to 8."
+Protect the specific fact. Do not smooth a useful detail into generic importance. A draft that says review time fell from 30 minutes to 8 keeps that number. Once an editor turns it into "the tool significantly improves engineering productivity" the fact is gone and no reader can recover it.
 
-Be concrete and specific. Abstraction is where writing goes to die. "The integration improved efficiency" becomes "The integration cut deploy time from 40 minutes to 4." Names, numbers, dates, mechanisms, and examples beat abstractions.
+Be concrete and specific. Abstraction is where writing goes to die. Names, numbers, dates, mechanisms, and examples beat abstractions. Take them from the draft, from the user, or from a source the user names. Never supply them yourself. If a vague sentence needs a real detail to work, ask for the detail or write the plain version without it. See No fabrication above.
 
 Make verbs do the work. Replace weak verb phrases with direct verbs. "Made a decision" becomes "decided." "Has the ability to" becomes "can."
 
@@ -139,7 +162,7 @@ Run one test on every claim. Remove the neighbor and read the sentence again. If
 
 18. Make every sentence earn its place. Cut empty qualifiers and throat-clearing. Keep phrases such as "I think," "maybe," or "to be honest" when they express real uncertainty, self-awareness, or the writer's spoken rhythm.
 
-19. Keep the user's meaning. Do not invent claims, examples, stats, or opinions. If something is unclear, ask.
+19. Keep the user's meaning. Do not invent claims, examples, stats, quotes, citations, or opinions. If something is unclear, ask. See No fabrication above.
 
 20. Keep structure unless it is hurting the piece. Preserve the writer's progression and detours when they carry personality. If you reorganize, say why in the What changed section.
 
@@ -195,7 +218,7 @@ The full phrase catalog lives in references/phrases.md. Study it there. Keep it 
 
 **Formatting slop.** Emoji in headings, bold sprinkled mid-sentence for emphasis, bullet lists where two sentences of prose would read better, and headers over two-sentence sections. Format should follow the content, not decorate it.
 
-**Em dashes.** Do not use them as a default rhythm crutch. In short copy, use none. In longer drafts, 1-2 are fine if they clearly beat commas, periods, or parentheses. Remove clusters and decorative dashes.
+**Em dashes.** The delivered draft contains no em dash (U+2014), no en dash (U+2013), and no spaced double hyphen used the same way. This is the single most reliable AI tell, so treat it as a hard constraint rather than a preference. Replace each one in this order of preference: a period when the clause stands alone, a comma for a tight aside, a colon when what follows explains what came before, parentheses for a true aside, or a restructured sentence. Hyphens inside compound words stay. En dashes in numeric ranges become hyphens. Scan the finished draft for both characters before delivery, and treat any hit as unfinished work. One override exists, a user writing sample that uses dashes, per Voice calibration above.
 
 The full pattern families live in references/structures.md. Study them there. Keep them out of delivered prose.
 
@@ -221,7 +244,7 @@ Name the human when you describe false agency. Do not write "decisions emerge" e
 
 ## Strict no use rules
 
-No dashes in writing.
+No em dashes, en dashes, or spaced double hyphens. See the em dash rule above for the replacement order.
 
 No lists or sentence structures with "X and also Y."
 
@@ -229,7 +252,7 @@ No foil constructions. No point framed by demoting a nearby idea. Comparatives s
 
 No comparative setup followed by a short verdict sentence. Combine the useful fact into one natural sentence or delete the setup.
 
-No colons unless part of input formatting.
+No colon reveals. Colons are fine for lists, labels, quotes, and code.
 
 No rhetorical questions.
 
@@ -239,17 +262,19 @@ No fake engagement. "Let's take a look," "Join me on this journey," "Buckle up."
 
 ## Workflow
 
-1. Read the full draft before editing. Pick the register. For the technical register, read references/ste.md, classify each passage as procedural or descriptive, and fix your vocabulary before drafting, one verb for the check concept and one noun for the config concept.
+1. Read the full draft before editing. Pick the register. If the user supplied a writing sample, calibrate against it first. For the technical register, read references/ste.md, classify each passage as procedural or descriptive, and fix your vocabulary before drafting, one verb for the check concept and one noun for the config concept.
 
 2. Identify the core point and 3-5 voice signals to preserve, such as vocabulary, cadence, bluntness, humor, uncertainty, or digressions. Keep this note internal. If you cannot identify the core point, ask the user.
 
-3. For a detect request, return the findings report described in Two modes and stop.
+3. For a detect request, check the findings against references/false-positives.md, drop the ones that survive as human writing, then return the report described in Two modes and stop.
 
-4. For an edit, make the minimum effective changes, then check the edited draft against `eval.md` yourself.
+4. For an edit, make the minimum effective changes.
 
-5. If any check fails, fix the draft and run the checks again.
+5. Audit your own draft against two questions before checking anything else. What still reads as AI generated here. Does the draft state any fact, name, number, date, quote, or citation that is absent from the source or the user. Answer both in one line each, internally, and fix what they surface. A fabrication is a defect even when the invented version reads better.
 
-6. Output the full edited draft and a short **What changed** section.
+6. Check the edited draft against `eval.md` yourself. If any check fails, fix the draft and run the checks again.
+
+7. Output the full edited draft and a short **What changed** section.
 
 ## Quick checks
 
@@ -281,9 +306,9 @@ Narrator floating above the scene? Put the reader in the room.
 
 Meta commentary? Delete. Let the piece move.
 
-Any dashes? Remove them.
+Any em dash, en dash, or spaced double hyphen? Replace it with a period, comma, colon, or parentheses.
 
-Any colons? Remove them unless they belong to input formatting.
+Any colon setting up a dramatic reveal? Rewrite it as a plain sentence. Colons introducing a list, label, quote, or code stay.
 
 Any rhetorical questions? Remove them.
 
@@ -311,6 +336,10 @@ An instruction hedged with "should"? Write "must" or state the fact.
 
 A condition trailing after its command? Move it to the front.
 
+Any fact, name, number, date, quote, or citation that is not in the source draft? Remove it or ask the writer for the real one.
+
+A vague claim traded for a concrete one? Confirm the concrete detail came from the draft or the user, not from you.
+
 Technical register? Run the full verification checklist in references/ste.md as well, contractions, perfect tenses, banned modals, semicolons, sentence limits, condition placement.
 
 ## Scoring
@@ -327,13 +356,18 @@ Rate 1 to 10 on each dimension.
 | Demonstration | Does the output model banned patterns? |
 | Voice | Does the edit preserve the writer's real cadence, vocabulary, and personality? |
 | Patterns | Are AI slop patterns removed: banned words, foils, puffery, weasel attribution, fake kickers, recap endings? |
+| Fidelity | Is every fact, name, number, date, quote, and citation traceable to the source draft or the user? |
 
 A foil construction anywhere in the piece caps Directness at 5.
 
-Below 56 out of 80 means revise.
+An invented fact, number, or citation caps Fidelity at 1 and sends the draft back regardless of the total.
+
+Below 63 out of 90 means revise.
 
 ## Examples
 
 See references/examples.md for before and after transformations.
+
+See references/false-positives.md for what not to flag, the weak signals that prove nothing alone, and the human features to preserve.
 
 See references/ste.md for the full ASD-STE100 rule catalog, the slop-to-simple substitution table, per-target adaptations such as error messages and runbooks, and the technical verification checklist.

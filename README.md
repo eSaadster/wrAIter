@@ -10,11 +10,14 @@ AI writing has patterns. Predictable phrases, structures, rhythms. This skill te
 
 ```
 wrAIter/
-├── SKILL.md              # Core instructions
+├── SKILL.md                    # Core instructions
+├── eval.md                     # Pre-delivery checks the editor runs on itself
 ├── references/
-│   ├── phrases.md        # Phrases to remove
-│   ├── structures.md     # Structural patterns to avoid
-│   └── examples.md       # Before and after transformations
+│   ├── phrases.md              # Phrases to remove
+│   ├── structures.md           # Structural patterns to avoid
+│   ├── examples.md             # Before and after transformations
+│   ├── false-positives.md      # What not to flag, and human features to preserve
+│   └── ste.md                  # ASD-STE100 Simplified Technical English
 ├── README.md
 └── LICENSE
 ```
@@ -35,7 +38,9 @@ wrAIter/
 
 **Structural clichés.** Foil constructions, binary contrasts, negative listings, dramatic fragmentation, rhetorical setups, false agency, narrator from a distance voice, passive voice, forced telegraphic shortness. See references/structures.md.
 
-**Sentence level rules.** No Wh sentence starters, no dashes, no staccato fragmentation, no lazy extremes, active voice required. Length follows the thought. Crisp cuts filler. It does not chop every sentence short.
+**Sentence level rules.** No Wh sentence starters, no em or en dashes, no staccato fragmentation, no lazy extremes, active voice required. Length follows the thought. Crisp cuts filler. It does not chop every sentence short.
+
+**What it refuses to do.** It never invents a fact, number, date, quote, or citation to make a vague sentence concrete. It calibrates to your own writing sample when you give it one, and the sample outranks the skill's style rules. Before flagging anything it checks the finding against references/false-positives.md, because polish, formal vocabulary, and a lone em dash are not evidence of a model.
 
 ## Scoring
 
@@ -49,8 +54,11 @@ Rate 1 to 10 on each dimension.
 | Authenticity | A voice or a template? |
 | Density | Any filler left, without chopping meaning for length? |
 | Demonstration | Does output accidentally model banned patterns? |
+| Voice | Does the edit preserve the writer's real cadence, vocabulary, and personality? |
+| Patterns | Are AI slop patterns removed? |
+| Fidelity | Is every fact, number, and citation traceable to the source? |
 
-Below 42 out of 60 means revise.
+Below 63 out of 90 means revise. An invented fact caps Fidelity at 1 and sends the draft back regardless of the total.
 
 ## License
 
