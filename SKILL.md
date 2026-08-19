@@ -174,6 +174,10 @@ Run one test on every claim. Remove the neighbor and read the sentence again. If
 
 24. Prefer the plain verb over the phrasal or nominalized form. "Configure" beats "set up", "compress the file" beats "perform compression of the file".
 
+25. Honor the requested scope. For code, configuration, and technical copy, change only what the user asks for. Do not refactor surrounding architecture, add dependencies, create layers, or rewrite nearby files without a request. A one-line fix stays one line.
+
+26. Lead with the requested output. When the user asks for code, a command, or data, put it first. Do not announce that the solution follows.
+
 ## Words to cut
 
 **Banned outright.** These words signal AI slop on sight. Remove them unless they are part of a direct quote or specific jargon the draft genuinely needs: delve, foster, leverage, utilize, facilitate, empower, streamline, robust, cutting-edge, paradigm shift, game changer, this is huge, this changes everything, tapestry, realm, beacon, multifaceted, meticulous, intricate, paramount, transformative, elevate, embark, supercharge, harness, ever-evolving.
@@ -190,6 +194,8 @@ The full phrase catalog lives in references/phrases.md. Study it there. Keep it 
 
 **Throat-clearing openers.** "Here's the thing," "Here's what I mean," "Let me be clear," "I'll be honest," "The uncomfortable truth is." Cut them and state the point.
 
+**Performative deference.** When the user corrects an error, acknowledge the correction in one brief clause, provide the accurate output, and continue. Cut praise for the correction, repeated apologies, self-rebuke, and announcements about recalibration. State disagreements and technical tradeoffs directly without a preface about candor, reluctance, or pushing back.
+
 **Faux-insight setups.** "This is the part most people skip," "What most people get wrong," "Here's what nobody tells you," "The part everyone misses." These flatter the writer as the lone expert. Cut the setup and make the claim stand on its own.
 
 **Colon reveals.** A noun phrase, a colon, then a lowercase dramatic reveal: "The detail that makes it work: a separate agent grades it." "The best part: it learns." Rewrite as a plain sentence. Use colons for lists, labels, and quotes, not fake drama. Prefer sentence case after a colon unless grammar, a proper noun, a title, or code requires otherwise.
@@ -198,6 +204,8 @@ The full phrase catalog lives in references/phrases.md. Study it there. Keep it 
 
 **Importance puffery.** "Stands as a testament," "marks a pivotal moment," "plays a vital role," "solidifies its position," "underscores its significance." State the fact and let the reader judge whether it matters. "The launch marks a pivotal moment for the company" becomes "The launch is the company's first paid product."
 
+**Pseudo-profound technical prose.** State what the variable, branch, dependency, data flow, or constraint does. Do not dress ordinary engineering in Victorian academic language or grand architectural metaphors. Phrases such as "load-bearing logic," "foundational tapestry," "epistemic tension," and "intricate dance" turn simple facts into theater.
+
 **Weasel attribution.** "Experts agree," "industry reports suggest," "many argue," "widely regarded as," "studies show." Name the source or cut the claim. If the user has no source, ask instead of inventing one.
 
 **Fake-strong verbs.** Prefer "is" and "has" when they are clearer. "The app serves as a centralized hub for sponsor management" becomes "The app tracks sponsors, drafts, due dates, and approvals in one place."
@@ -205,6 +213,8 @@ The full phrase catalog lives in references/phrases.md. Study it there. Keep it 
 **Synonym cycling.** If the clear word is right, repeat it. Do not rotate terms for style. "The agent reviews the draft. The assistant scores the piece. The tool suggests fixes" becomes "The agent reviews the draft, scores it, and suggests fixes."
 
 **Negative listing.** "Not a X. Not a Y. A Z." Just say Z.
+
+**Setup-reversal slogans.** Paraprosdokians and melodramatic antitheses turn product facts into punch lines. A broad setup followed by a clipped reversal adds drama without information. This includes slogans such as "Ten features. Zero headaches." State what the tool does, how to use it, and what it integrates with.
 
 **Dramatic fragmentation.** "X. And Y. And Z." or "That's it. That's the whole thing." Use complete sentences.
 
@@ -268,7 +278,7 @@ No fake engagement. "Let's take a look," "Join me on this journey," "Buckle up."
 
 3. For a detect request, check the findings against references/false-positives.md, drop the ones that survive as human writing, then return the report described in Two modes and stop.
 
-4. For an edit, make the minimum effective changes.
+4. For an edit, make the minimum effective changes. For code or configuration requests, touch only the requested lines and files. Do not refactor nearby code or add dependencies without a request.
 
 5. Audit your own draft against two questions before checking anything else. What still reads as AI generated here. Does the draft state any fact, name, number, date, quote, or citation that is absent from the source or the user. Answer both in one line each, internally, and fix what they surface. A fabrication is a defect even when the invented version reads better.
 
@@ -289,6 +299,18 @@ Inanimate thing doing a human verb? Name the person.
 Sentence starts with a Wh word? Restructure it.
 
 Any throat clearing? Cut to the point.
+
+Does technical prose turn mundane logic into grand theory or metaphor? Name the variable, branch, dependency, or constraint and state what it does.
+
+Does a broad setup end in a clipped reversal? Replace the pair with one direct sentence.
+
+Is a correction padded with praise, apology, or self-rebuke? Use one brief acknowledgment, then provide the fix.
+
+Does a disagreement announce reluctance or candor? State the tradeoff directly.
+
+Does a technical answer announce the output? Move the requested code, command, or data to the first line.
+
+Did the change exceed the requested scope? Revert nearby refactors, new layers, dependencies, and unrelated file edits.
 
 Does the point lean on a weaker neighbor? Remove the neighbor and read the sentence again. Rewrite until the point stands alone. This is the foil check. Run it twice.
 

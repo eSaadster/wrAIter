@@ -1,6 +1,6 @@
 # Before and After Examples
 
-Read these as proofs. Each After keeps the concrete fact and cuts the performance around it. Length follows the thought. Some Afters stay compact because the claim is compact. Others run longer because the claim needs room.
+Read these as proofs. Each After keeps the concrete fact or requested change and cuts the performance around it. Length follows the thought. Some Afters stay compact because the claim is compact. Others run longer because the claim needs room.
 
 ## Example 1. The foil
 
@@ -89,3 +89,57 @@ Before. "If your drafts sound polished but hollow, the problem might be the patt
 After. "Run your next draft through SKILL.md, review the edits, and keep any sentence that still needs its full length to say the thing clearly."
 
 Changes. Cut the conditional setup, the binary contrast, and the metaphor. One instruction closes the piece without forcing a clipped cadence.
+
+## Example 12. Pseudo-profound technical prose
+
+Before. "At three failed requests, the retry counter becomes the load-bearing fulcrum in an intricate dance between resilience and failure."
+
+After. "The retry counter stops the client after three failed requests."
+
+Changes. The rewrite keeps the limit and states what the variable does. It cuts the academic tone and architectural metaphor.
+
+## Example 13. Setup and reversal
+
+Before. "Everything about billing changed. Your invoice did not."
+
+After. "The billing update leaves your invoice unchanged."
+
+Changes. One direct sentence replaces the dramatic setup and clipped reversal.
+
+## Example 14. Requested scope
+
+Request. "Change `timeout = 30` to `timeout = 60`."
+
+Before. The response changes the timeout, moves configuration into a new module, and adds a parsing dependency.
+
+After. `timeout = 60`
+
+Changes. The request asks for one line, so the response returns one line and leaves the surrounding code alone.
+
+## Example 15. Correction without ceremony
+
+Correction. "The parser accepts UTF-8, not ASCII."
+
+Before. "You are entirely right, and I appreciate your sharp eye. I need to recalibrate my earlier answer."
+
+After. "Corrected. The parser accepts UTF-8 input."
+
+Changes. One brief acknowledgment leads into the accurate output. The praise and self-rebuke are gone.
+
+## Example 16. Direct disagreement
+
+Before. "I want to push back slightly and be candid rather than merely encouraging: this change increases memory use."
+
+After. "This change increases memory use."
+
+Changes. The technical tradeoff stands without a preface about reluctance or candor.
+
+## Example 17. Output first
+
+Request. "Give me the command that runs the tests."
+
+Before. "Here is the command you can use to run the tests: `npm test`"
+
+After. `npm test`
+
+Changes. The command opens the response without a meta-announcement.
