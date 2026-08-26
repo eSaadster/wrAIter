@@ -29,7 +29,7 @@ For detect requests, make sure the response names each pattern found with a quot
 ## Voice calibration
 
 1. If the user supplied a writing sample, was it read before editing and matched on sentence length, vocabulary, paragraph openings, punctuation, and recurring phrases?
-2. Does the sample override this skill's style defaults where they conflict, including the dash rule?
+2. Does the sample override this skill's style defaults where they conflict, except the punctuation bans? Em dashes, en dashes, and curly quotes stay banned for any sample.
 3. Without a sample, were the voice signals taken from the draft itself?
 
 ## Words to cut
@@ -50,7 +50,7 @@ For detect requests, make sure the response names each pattern found with a quot
 5. Are summary-recap endings cut so the piece ends on a concrete point, takeaway, or next action?
 6. Is formatting slop removed: Emoji headings, decorative bold, bullets that should be prose, headers over tiny sections?
 7. Are colon reveals rewritten as plain sentences, with colons kept for lists, labels, quotes, and code, and sentence case after them unless grammar, a proper noun, a title, or code requires otherwise?
-8. Is the draft free of em dashes, en dashes, and spaced double hyphens, with each one replaced by a period, comma, colon, or parentheses? The only override is a user writing sample that uses them.
+8. Is the draft free of em dashes, en dashes, and spaced double hyphens, with each one replaced by a period or a comma, never parentheses? No writing sample restores them.
 9. Are foil constructions removed? Does every claim stand on its own without a weakened neighbor?
 10. Are comparative setups followed by short verdict sentences joined into one natural sentence or cut?
 11. Is passive voice replaced with named actors?
@@ -58,6 +58,21 @@ For detect requests, make sure the response names each pattern found with a quot
 13. Are rhetorical questions removed?
 14. Are sentence starters beginning with What, When, Where, Which, Who, Why, How restructured?
 15. Are vague declaratives replaced with specific stakes, names, and numbers?
+16. Are curly quotation marks replaced with straight quotes?
+17. Do headings use sentence case?
+18. Are bold labels with a colon that restates the line converted to prose?
+19. Are chatbot phrases, sycophantic praise, and cutoff disclaimers removed?
+20. Are unslop vocabulary words and abstract metaphor nouns replaced with plain words, including additionally, crucial, vibrant, showcase, testament, substrate, paradigm, and modality?
+21. Are notability name-dropping, promotional language, formulaic challenges, and false ranges removed?
+22. Does every sentence state a concrete instruction, fact, or number instead of a feeling, or does it get cut?
+
+## Adding soul
+
+1. Does the draft react with opinions instead of listing pros and cons neutrally?
+2. Does it acknowledge complexity and mixed feelings instead of resolving everything?
+3. Is first person used where it fits in the writer's voice?
+4. Is some mess kept so the structure does not feel algorithmic?
+5. Are concrete things and numbers named instead of feelings?
 
 ## Rhythm and proof
 
@@ -83,6 +98,8 @@ For detect requests, make sure the response names each pattern found with a quot
 3. No sentences starting or ending with "Basically," "Clearly," or "Interestingly."
 4. No fake engagement phrases.
 5. No lazy extremes ("everyone," "always," "never") unless the specific fact supports them.
+6. No curly quotation marks in delivered prose.
+7. No title case headings and no bold label plus colon that restates the line.
 
 ## Final read
 

@@ -1,9 +1,9 @@
 ---
 name: wraiter
-description: Remove AI writing patterns from prose while preserving the writer's human voice, and write technical text with ASD-STE100 Simplified Technical English rules. Use when drafting, editing, or reviewing text to make it direct, rhythmic, and human, when detecting AI patterns without rewriting, or when the target is documentation, runbooks, error messages, release notes, or agent instructions that must survive one read. Calibrates to a user writing sample, never invents facts, and checks findings against a false-positive guard before flagging anything.
+description: Remove AI writing patterns from prose while preserving the writer's human voice, and write technical text with ASD-STE100 Simplified Technical English rules. Use when drafting, editing, or reviewing text to make it direct, rhythmic, and human, when detecting AI patterns without rewriting, or when the target is documentation, runbooks, error messages, release notes, or agent instructions that must survive one read. Calibrates to a user writing sample, never invents facts, and checks findings against a false-positive guard before flagging anything. Applies the full unslop pattern catalog, which adds a soul section for humanizing text on top of the removal rules.
 metadata:
-  version: "1.1.0"
-  trigger: Writing prose, editing drafts, reviewing content for AI patterns, detecting AI slop, humanizing text, voice matching, technical documentation, STE, Simplified Technical English, ASD-STE100
+  version: "1.2.0"
+  trigger: Writing prose, editing drafts, reviewing content for AI patterns, detecting AI slop, humanizing text, adding soul, unslop, voice matching, technical documentation, STE, Simplified Technical English, ASD-STE100
 ---
 
 # wraiter
@@ -15,6 +15,17 @@ This skill breaks the hum. The method comes from three older crafts. Music suppl
 Preserve the writer's real voice. First notice the draft's vocabulary, cadence, bluntness, humor, uncertainty, digressions, and level of polish. Keep the traits that feel personal to the writer. Do not make every paragraph equally tidy or rewrite distinctive lines merely for consistency.
 
 Make the minimum effective edit. Fix AI patterns, errors, repetition, and unclear passages. Leave strong human sentences alone. A rough draft with a real voice should still sound like the same person after editing.
+
+## Adding soul
+
+Removing patterns is half the job. Sterile, voiceless writing is just as obvious. These rules come from the unslop catalog in references/unslop.md. Apply them on top of the removal rules below.
+
+- **Have opinions.** React to facts instead of neutrally listing pros and cons.
+- **Vary rhythm.** Short sentences. Then longer ones that take their time. Mix it up.
+- **Acknowledge complexity.** "Impressive but also kind of unsettling" beats "impressive".
+- **Use "I" when it fits.** First person is not unprofessional.
+- **Let some mess in.** Perfect structure feels algorithmic.
+- **Be specific.** Not "this is concerning" but "there is something unsettling about agents churning away at 3am".
 
 ## Two modes
 
@@ -32,13 +43,13 @@ Both modes run in one of two registers. Pick the register before you touch a wor
 
 **Technical register.** Documentation, READMEs, runbooks, procedures, error messages, release notes, incident reports, API guides, and agent instructions such as prompts or skill files. Also whenever the user says STE, Simplified Technical English, ASD-STE100, or asks for docs that translate well. Read references/ste.md and apply it on top of the core rules. The reader there is tired, stressed, or not a native English speaker, and each sentence must survive one read.
 
-Three voice-register habits invert in the technical register. Casual grammar and contractions are banned there, expand them and keep articles and "that". Varied rhythm gives way to hard sentence limits, 20 words for instructions and 25 for descriptions. And personality yields to consistency, one word per concept for the whole document. Everything else in this skill, the foil ban, the filler cuts, active voice, specificity, applies in both registers.
+Three voice-register habits invert in the technical register. Casual grammar and contractions are banned there, expand them and keep articles and "that". Varied rhythm gives way to hard sentence limits, 20 words for instructions and 25 for descriptions. And personality yields to consistency, one word per concept for the whole document. Everything else in this skill, the foil ban, the filler cuts, active voice, specificity, and the unslop catalog in references/unslop.md, applies in both registers.
 
 ## Voice calibration
 
 If the user gives a sample of their own writing, read it before you touch the draft. Note sentence lengths and how much they vary, vocabulary level, how paragraphs open, punctuation habits, recurring phrases, and how transitions work. Match those habits instead of only deleting AI patterns. Do not upgrade casual words, and do not regularize a quirk the writer repeats on purpose.
 
-In the voice register the sample outranks every style rule in this skill, including the dash rule. A writer who uses em dashes in most paragraphs keeps them at roughly that rate, because matching the author beats scrubbing the tell. In the technical register the STE rules win, since sentence limits and one word per concept exist for the reader rather than for style.
+In the voice register the sample outranks every style rule in this skill except the punctuation bans. Em dashes, en dashes, and curly quotes do not come back for a sample that uses them, because they are the most reliable machine tells and matching the author does not beat scrubbing them. In the technical register the STE rules win, since sentence limits and one word per concept exist for the reader rather than for style.
 
 Without a sample, read the voice out of the draft itself using the voice signals in the workflow, then apply the defaults below.
 
@@ -93,6 +104,8 @@ Stop at QED. The proof ends when the result does. A writer who keeps going after
 Protect the specific fact. Do not smooth a useful detail into generic importance. A draft that says review time fell from 30 minutes to 8 keeps that number. Once an editor turns it into "the tool significantly improves engineering productivity" the fact is gone and no reader can recover it.
 
 Be concrete and specific. Abstraction is where writing goes to die. Names, numbers, dates, mechanisms, and examples beat abstractions. Take them from the draft, from the user, or from a source the user names. Never supply them yourself. If a vague sentence needs a real detail to work, ask for the detail or write the plain version without it. See No fabrication above.
+
+Ask what each sentence tells the reader to do or know, then write that. If you cannot restate it as a concrete instruction, fact, or number, cut it. Do not name a feeling when a mechanism exists. ".toSQL() returns the exact string sent to the database" beats "the database stays close at hand".
 
 Make verbs do the work. Replace weak verb phrases with direct verbs. "Made a decision" becomes "decided." "Has the ability to" becomes "can."
 
@@ -178,6 +191,10 @@ Run one test on every claim. Remove the neighbor and read the sentence again. If
 
 26. Lead with the requested output. When the user asks for code, a command, or data, put it first. Do not announce that the solution follows.
 
+27. Use straight quotation marks. Curly quotes (U+201C, U+201D, U+2018, U+2019) are a machine tell. Replace them in delivered prose.
+
+28. Use sentence case in headings. "The Future Is Bright" becomes "the future is bright".
+
 ## Words to cut
 
 **Banned outright.** These words signal AI slop on sight. Remove them unless they are part of a direct quote or specific jargon the draft genuinely needs: delve, foster, leverage, utilize, facilitate, empower, streamline, robust, cutting-edge, paradigm shift, game changer, this is huge, this changes everything, tapestry, realm, beacon, multifaceted, meticulous, intricate, paramount, transformative, elevate, embark, supercharge, harness, ever-evolving.
@@ -186,7 +203,11 @@ Run one test on every claim. Remove the neighbor and read the sentence again. If
 
 **Often-empty phrases.** Cut them when they delay the point. Keep an occasional phrase when it is part of the writer's recognizable voice and the sentence still earns its place: it's worth noting, it's important to note, at the end of the day, when it comes to, at its core, in today's world, in the age of, in the world of, the reality is, the truth is, in terms of, with regard to, in order to, going forward, in this article, let's dive in.
 
-The full phrase catalog lives in references/phrases.md. Study it there. Keep it out of delivered prose.
+**AI vocabulary, from the unslop catalog.** Replace with plain words, unless one names a specific technical thing: additionally, crucial, enduring, enhance, garner, interplay, landscape (abstract), pivotal, showcase, testament, underscore, vibrant, groundbreaking, renowned, stunning, must-visit, nestled. "Crucial" becomes "important" or is cut. "Showcase" becomes "show" or "display". "Vibrant" becomes what the place or product actually is.
+
+**Abstract metaphor nouns.** These sound technical and say nothing. "Substrate" becomes "base". "Wedge in" becomes "add". "Vector" becomes "way" or "method". "Locus", "vantage", "nexus", "bedrock", "scaffolding" (as metaphor), "modality", "paradigm", and "primitive" (as noun) have plainer words or none. "Gold-plating" is "more than the job needs". "Harness" (as metaphor) and "surface" (as in "API surface") get the same treatment. Pick the concrete word.
+
+The full phrase catalog lives in references/phrases.md. Study it there. Keep it out of delivered prose. The full numbered unslop catalog with examples lives in references/unslop.md.
 
 ## Patterns to cut
 
@@ -196,21 +217,37 @@ The full phrase catalog lives in references/phrases.md. Study it there. Keep it 
 
 **Performative deference.** When the user corrects an error, acknowledge the correction in one brief clause, provide the accurate output, and continue. Cut praise for the correction, repeated apologies, self-rebuke, and announcements about recalibration. State disagreements and technical tradeoffs directly without a preface about candor, reluctance, or pushing back.
 
+**Sycophantic tone.** "Great question! You are absolutely right!" flatters instead of answering. Respond directly to the substance.
+
+**Chatbot phrases.** "I hope this helps!", "Let me know if you need anything else!", "Of course!", "Certainly!", "Found the smoking gun!" are assistant filler. Delete them and let the answer stand.
+
+**Cutoff disclaimers.** "While specific details are limited..." hides a gap in sources. Find the source or remove the sentence.
+
 **Faux-insight setups.** "This is the part most people skip," "What most people get wrong," "Here's what nobody tells you," "The part everyone misses." These flatter the writer as the lone expert. Cut the setup and make the claim stand on its own.
 
-**Colon reveals.** A noun phrase, a colon, then a lowercase dramatic reveal: "The detail that makes it work: a separate agent grades it." "The best part: it learns." Rewrite as a plain sentence. Use colons for lists, labels, and quotes, not fake drama. Prefer sentence case after a colon unless grammar, a proper noun, a title, or code requires otherwise.
+**Formulaic challenges.** "Despite challenges... continues to thrive" is a template that asserts resilience without evidence. Replace it with the facts: what broke, what the team did, what the numbers do now.
 
-**Superficial analysis.** Cut trailing `-ing` clauses that pretend to explain meaning: "highlighting," "underscoring," "reflecting," "showcasing." "The launch adds file search, highlighting the team's commitment to better workflows" becomes "The launch adds file search, so users can find old drafts without leaving the editor."
+**Colon reveals.** A noun phrase, a colon, then a lowercase dramatic reveal: "The detail that makes it work: a separate agent grades it." "The best part: it learns." Rewrite as a plain sentence. Use colons for lists, labels, and quotes, not fake drama. Do not use a colon as a mid-sentence connector. Prefer sentence case after a colon unless grammar, a proper noun, a title, or code requires otherwise.
+
+**Superficial analysis.** Cut trailing `-ing` clauses that pretend to explain meaning: "highlighting," "underscoring," "reflecting," "showcasing," "ensuring," "fostering." "The launch adds file search, highlighting the team's commitment to better workflows" becomes "The launch adds file search, so users can find old drafts without leaving the editor."
 
 **Importance puffery.** "Stands as a testament," "marks a pivotal moment," "plays a vital role," "solidifies its position," "underscores its significance." State the fact and let the reader judge whether it matters. "The launch marks a pivotal moment for the company" becomes "The launch is the company's first paid product."
+
+**Promotional language.** "Nestled," "vibrant," "breathtaking," "groundbreaking," "renowned," "stunning," and "must-visit" sell a reaction the facts did not earn. Use neutral description and let the reader react.
 
 **Pseudo-profound technical prose.** State what the variable, branch, dependency, data flow, or constraint does. Do not dress ordinary engineering in Victorian academic language or grand architectural metaphors. Phrases such as "load-bearing logic," "foundational tapestry," "epistemic tension," and "intricate dance" turn simple facts into theater.
 
 **Weasel attribution.** "Experts agree," "industry reports suggest," "many argue," "widely regarded as," "studies show." Name the source or cut the claim. If the user has no source, ask instead of inventing one.
 
-**Fake-strong verbs.** Prefer "is" and "has" when they are clearer. "The app serves as a centralized hub for sponsor management" becomes "The app tracks sponsors, drafts, due dates, and approvals in one place."
+**Notability name-dropping.** Listing media outlets or famous names without context pads the piece. Pick one, say what was said there, cut the rest.
+
+**Fake-strong verbs.** Prefer "is" and "has" when they are clearer. "The app serves as a centralized hub for sponsor management" becomes "The app tracks sponsors, drafts, due dates, and approvals in one place." The same rule covers "boasts" and "features". "The site boasts a chat widget" becomes "The site has a chat widget."
+
+**Passive voice.** Catch "is/are/was/were + past participle" and name the actor. "Queries are validated" becomes "the compiler validates queries". "The file is parsed by the loader" becomes "the loader parses the file". Passive stays only when the actor is unknown or genuinely does not matter.
 
 **Synonym cycling.** If the clear word is right, repeat it. Do not rotate terms for style. "The agent reviews the draft. The assistant scores the piece. The tool suggests fixes" becomes "The agent reviews the draft, scores it, and suggests fixes."
+
+**False ranges.** "From X to Y" implies a scale where none exists. "Supports everything from file uploads to notifications" becomes "Supports file uploads and notifications", or the real list.
 
 **Negative listing.** "Not a X. Not a Y. A Z." Just say Z.
 
@@ -224,13 +261,19 @@ The full phrase catalog lives in references/phrases.md. Study it there. Keep it 
 
 **Fake-profound kickers.** Cut the final "deep" line when it turns the point into a cute metaphor, aphorism, or mic-drop sentence. Do not rewrite it into a better metaphor. Do not preserve the rhythm. Delete it, then end on the clearest concrete sentence already in the draft. If the ending needs more closure, add a plain takeaway or next action.
 
-**Summary-recap endings.** "In conclusion," "Ultimately," "Overall," or a final paragraph that restates the piece. The reader was just there. End on the last concrete point, takeaway, or next action instead.
+**Summary-recap endings.** "In conclusion," "Ultimately," "Overall," or a final paragraph that restates the piece. The reader was just there. End on the last concrete point, takeaway, or next action instead. The same ban covers vague closers that state a mood instead of a fact. "The future looks bright" becomes the specific plan or number.
 
-**Formatting slop.** Emoji in headings, bold sprinkled mid-sentence for emphasis, bullet lists where two sentences of prose would read better, and headers over two-sentence sections. Format should follow the content, not decorate it.
+**Formatting slop.** Emoji in headings or bullets, bold sprinkled mid-sentence for emphasis, every proper noun and acronym bolded, bullet lists where two sentences of prose would read better, and headers over two-sentence sections. Format should follow the content, not decorate it. Title case headings become sentence case.
 
-**Em dashes.** The delivered draft contains no em dash (U+2014), no en dash (U+2013), and no spaced double hyphen used the same way. This is the single most reliable AI tell, so treat it as a hard constraint rather than a preference. Replace each one in this order of preference: a period when the clause stands alone, a comma for a tight aside, a colon when what follows explains what came before, parentheses for a true aside, or a restructured sentence. Hyphens inside compound words stay. En dashes in numeric ranges become hyphens. Scan the finished draft for both characters before delivery, and treat any hit as unfinished work. One override exists, a user writing sample that uses dashes, per Voice calibration above.
+**Inline-header lists.** A bold label and colon that restates the line is a tell. "**Performance:** Performance improved..." becomes the plain sentence. A bold lead-in that ends in a period, names the item, and is followed by genuinely new detail is fine. "**Schema in TypeScript.** Tables live in one file." passes.
 
-The full pattern families live in references/structures.md. Study them there. Keep them out of delivered prose.
+**Em dashes.** The delivered draft contains no em dash (U+2014), no en dash (U+2013), and no spaced double hyphen used the same way. This is the single most reliable AI tell, so treat it as a hard constraint rather than a preference. Replace each one with a period or a comma, whichever the sentence needs, and restructure when neither fits. Do not reach for parentheses as a substitute. They trade one tell for another. Hyphens inside compound words stay. En dashes in numeric ranges become hyphens. Scan the finished draft for both characters before delivery, and treat any hit as unfinished work. No writing sample restores dashes, per Voice calibration above.
+
+**Say the concrete thing.** Name the mechanism or the number. "The database stays close at hand", "SQL you can read", and "types that follow your schema" describe a feeling. ".toSQL() returns the exact string sent to the database" and "a column rename fails the build" say what happens. Ask what the sentence tells the reader to do or know, then write that. If you cannot restate it as a concrete instruction, fact, or number, cut it.
+
+**Curly quotes.** Replace curly quotation marks (U+201C, U+201D, U+2018, U+2019) with straight quotes. Most editors curl them automatically, so this tells little on its own in detect mode, but the delivered draft uses straight quotes.
+
+The full pattern families live in references/structures.md. Study them there. Keep them out of delivered prose. The full numbered unslop catalog with examples lives in references/unslop.md, and its removal rules apply in full.
 
 ## Demonstration Trap
 
@@ -270,9 +313,15 @@ No sentences that start or end with "Basically," "Clearly," or "Interestingly."
 
 No fake engagement. "Let's take a look," "Join me on this journey," "Buckle up." Cut them all.
 
+No curly quotation marks. Use straight quotes.
+
+No title case headings. Headings use sentence case.
+
+No bold label and colon that restates the line.
+
 ## Workflow
 
-1. Read the full draft before editing. Pick the register. If the user supplied a writing sample, calibrate against it first. For the technical register, read references/ste.md, classify each passage as procedural or descriptive, and fix your vocabulary before drafting, one verb for the check concept and one noun for the config concept.
+1. Read the full draft before editing. Pick the register. If the user supplied a writing sample, calibrate against it first. For the technical register, read references/ste.md, classify each passage as procedural or descriptive, and fix your vocabulary before drafting, one verb for the check concept and one noun for the config concept. For any edit, scan the draft against the catalog in references/unslop.md in addition to the rules below.
 
 2. Identify the core point and 3-5 voice signals to preserve, such as vocabulary, cadence, bluntness, humor, uncertainty, or digressions. Keep this note internal. If you cannot identify the core point, ask the user.
 
@@ -328,11 +377,23 @@ Narrator floating above the scene? Put the reader in the room.
 
 Meta commentary? Delete. Let the piece move.
 
-Any em dash, en dash, or spaced double hyphen? Replace it with a period, comma, colon, or parentheses.
+Any em dash, en dash, or spaced double hyphen? Replace it with a period or a comma, never parentheses.
 
-Any colon setting up a dramatic reveal? Rewrite it as a plain sentence. Colons introducing a list, label, quote, or code stay.
+Any colon setting up a dramatic reveal or acting as a mid-sentence connector? Rewrite it as a plain sentence. Colons introducing a list, label, quote, or code stay.
 
 Any rhetorical questions? Remove them.
+
+Any curly quotation marks? Make them straight.
+
+Any title case heading? Use sentence case.
+
+Any bold label and colon that restates its own line? Convert it to prose.
+
+Any abstract metaphor noun? Pick the concrete word.
+
+Any "additionally", "crucial", or "vibrant" padding? Cut it or write the plain word.
+
+Any chatbot phrase or sycophantic praise? Delete it and answer directly.
 
 Cataloging bans in matching short sentences? Merge into flowing prose.
 
@@ -387,6 +448,8 @@ An invented fact, number, or citation caps Fidelity at 1 and sends the draft bac
 Below 63 out of 90 means revise.
 
 ## Examples
+
+See references/unslop.md for the full numbered unslop catalog with its examples and replacements.
 
 See references/examples.md for before and after transformations.
 

@@ -220,6 +220,49 @@ Pattern. Lazy extremes. "Every," "always," "never," "everyone," "everybody," "no
 
 Pattern. All adverbs. "Ly" words, "really," "just," "literally," "genuinely," "honestly," "simply," "actually." Problem. Empty emphasis. See phrases.md for the full list.
 
+## From the unslop catalog
+
+These families come from references/unslop.md. The catalog there carries the full list, examples, and replacements.
+
+### Notability name-dropping
+Pattern. Listing media outlets without saying what they reported. Problem. The names carry the weight. Fix. Pick one outlet and say what it said.
+
+### Promotional language
+Pattern. "Nestled", "vibrant", "breathtaking", "renowned", "stunning", "must-visit". Problem. Selling a reaction the facts did not earn. Fix. Describe neutrally and let the reader react.
+
+### Formulaic challenges
+Pattern. "Despite challenges... continues to thrive". Problem. Template resilience. Fix. State what broke, what the team did, and what the numbers do now.
+
+### False ranges
+Pattern. "Everything from X to Y" where X and Y share no scale. Problem. A fake spectrum. Fix. List the items directly.
+
+### Copula avoidance
+Pattern. "Serves as", "stands as", "boasts", "features". Problem. Fancy verbs around a simple relationship. Fix. Write "is" or "has".
+
+### Sycophantic tone
+Pattern. "Great question! You are absolutely right!". Problem. Flattery instead of an answer. Fix. Respond to the substance.
+
+### Chatbot phrases
+Pattern. "I hope this helps!", "Let me know if...", "Of course!", "Certainly!". Problem. Assistant filler. Fix. Delete them.
+
+### Cutoff disclaimers
+Pattern. "While specific details are limited...". Problem. Hides a gap in sources. Fix. Find the source or remove the sentence.
+
+### Generic conclusions
+Pattern. "The future looks bright". Problem. A mood where a fact belongs. Fix. State the plan or the number.
+
+### Inline-header lists
+Pattern. A bold label and colon that restates the line. Problem. The header does the sentence's job. Fix. Convert to prose. A bold lead-in that ends in a period and adds new detail stays.
+
+### Boldface overuse
+Pattern. Every proper noun and acronym bolded. Problem. Emphasis everywhere is emphasis nowhere. Fix. Bold sparingly or not at all.
+
+### Title case headings
+Pattern. "The Future Is Bright" as a heading. Problem. Looks designed. Fix. Use sentence case.
+
+### Curly quotes
+Pattern. Curly quotation marks. Problem. A formatting tell in delivered text. Fix. Use straight quotes. Weak evidence on its own in detect mode.
+
 ## Colon reveals
 
 A noun phrase, a colon, then a lowercase dramatic reveal. The colon pretends to announce a hidden truth.
@@ -338,4 +381,4 @@ Pattern. Clusters of dashes in a single paragraph. Problem. Decorative rhythm.
 
 Pattern. Dashes used as a pause when a comma or period would be clearer. Problem. The dash is doing hesitation work.
 
-Deliver no em dash (U+2014), no en dash (U+2013), and no spaced double hyphen. Replace each in this order of preference, a period when the clause stands alone, a comma for a tight aside, a colon when what follows explains what came before, parentheses for a true aside, or a restructured sentence. Hyphens inside compound words stay, and en dashes in numeric ranges become hyphens. One override exists, a user writing sample that uses dashes, in which case match the sample's rate.
+Deliver no em dash (U+2014), no en dash (U+2013), and no spaced double hyphen. Replace each with a period or a comma, whichever fits, and restructure when neither does. Do not reach for parentheses as a substitute; they trade one tell for another. Hyphens inside compound words stay, and en dashes in numeric ranges become hyphens. No writing sample restores dashes.

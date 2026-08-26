@@ -17,7 +17,8 @@ wrAIter/
 │   ├── structures.md           # Structural patterns to avoid
 │   ├── examples.md             # Before and after transformations
 │   ├── false-positives.md      # What not to flag, and human features to preserve
-│   └── ste.md                  # ASD-STE100 Simplified Technical English
+│   ├── ste.md                  # ASD-STE100 Simplified Technical English
+│   └── unslop.md               # The unslop AI-tell catalog and soul rules, applied in full
 ├── README.md
 └── LICENSE
 ```
@@ -38,9 +39,11 @@ wrAIter/
 
 **Structural clichés.** Foil constructions, binary contrasts, negative listings, dramatic fragmentation, rhetorical setups, false agency, narrator from a distance voice, passive voice, forced telegraphic shortness. See references/structures.md.
 
-**Sentence level rules.** No Wh sentence starters, no em or en dashes, no staccato fragmentation, no lazy extremes, active voice required. Length follows the thought. Crisp cuts filler. It does not chop every sentence short.
+**Sentence level rules.** No Wh sentence starters, no em or en dashes, no curly quotes, no staccato fragmentation, no lazy extremes, active voice required. Length follows the thought. Crisp cuts filler. It does not chop every sentence short.
 
-**What it refuses to do.** It never invents a fact, number, date, quote, or citation to make a vague sentence concrete. It calibrates to your own writing sample when you give it one, and the sample outranks the skill's style rules. Before flagging anything it checks the finding against references/false-positives.md, because polish, formal vocabulary, and a lone em dash are not evidence of a model.
+**The unslop catalog.** Cutting AI tells and adding soul. The Adding soul section of SKILL.md keeps edits from landing sterile: opinions, varied rhythm, acknowledged complexity, first person, some mess, concrete specifics. See references/unslop.md for the numbered catalog applied in full.
+
+**What it refuses to do.** It never invents a fact, number, date, quote, or citation to make a vague sentence concrete. It calibrates to your own writing sample when you give it one, and the sample outranks the skill's style rules, except the punctuation bans on dashes and curly quotes. Before flagging anything it checks the finding against references/false-positives.md, because polish, formal vocabulary, and a lone em dash are not evidence of a model.
 
 ## Scoring
 

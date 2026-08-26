@@ -74,7 +74,13 @@ tapestry. realm. beacon. multifaceted. meticulous. intricate. paramount. transfo
 
 elevate. embark. supercharge. harness. ever-evolving.
 
+pivotal. showcase. testament. underscore. vibrant. paradigm.
+
+groundbreaking. renowned. stunning. must-visit. nestled.
+
 If one of these words is doing real work in a specific technical context, keep it. Otherwise, cut it.
+
+Also replace the unslop vocabulary from references/unslop.md: additionally, crucial, enduring, enhance, garner, interplay, and landscape (abstract). "Crucial" becomes "important" or is cut.
 
 ## Business Jargon
 
@@ -237,3 +243,5 @@ The landscape is shifting.
 This changes everything.
 
 If a sentence calls something important or deep or structural without naming the specific thing, cut it or replace it with the specific thing.
+
+The full numbered unslop catalog lives in references/unslop.md and applies in full.
