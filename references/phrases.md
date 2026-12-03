@@ -118,6 +118,8 @@ Avoid "Seamless." Say what happens.
 
 Avoid "Elevate." Say what gets better and by how much.
 
+Avoid "Future-proof," "10x your productivity," "the AI revolution," and empty "straightforward." State the specific durability, measured gain, or mechanism.
+
 Avoid "Deliverables." Use "What we ship."
 
 Avoid "Bandwidth." Use "Time" or "Capacity."
@@ -199,6 +201,16 @@ As we will see.
 I want to explore.
 
 Stay with me.
+
+To put this in perspective.
+
+What makes this particularly interesting is.
+
+The implications here are.
+
+In other words.
+
+It goes without saying.
 
 ## Performative Emphasis
 

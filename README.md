@@ -10,15 +10,16 @@ AI writing has patterns. Predictable phrases, structures, rhythms. This skill te
 
 ```
 wrAIter/
-├── SKILL.md                    # Core instructions
-├── eval.md                     # Pre-delivery checks the editor runs on itself
+├── SKILL.md                    # Core editing method, voice rules, and self-check
+├── eval.md                     # Detailed line-by-line audit checklist (on demand)
+├── style.md                    # Marketing copy style guide
 ├── references/
-│   ├── phrases.md              # Phrases to remove
-│   ├── structures.md           # Structural patterns to avoid
-│   ├── examples.md             # Before and after transformations
-│   ├── false-positives.md      # What not to flag, and human features to preserve
-│   ├── ste.md                  # ASD-STE100 Simplified Technical English
-│   └── unslop.md               # The unslop AI-tell catalog and soul rules, applied in full
+│   ├── phrases.md              # Extended catalog of phrases to remove (on demand)
+│   ├── structures.md           # Structural patterns and disguised foils (on demand)
+│   ├── examples.md             # Before and after transformations (on demand)
+│   ├── false-positives.md      # What not to flag in Detect mode (on demand)
+│   ├── ste.md                  # ASD-STE100 Simplified Technical English (technical register)
+│   └── unslop.md               # Full numbered unslop AI-tell catalog (on demand)
 ├── README.md
 └── LICENSE
 ```
@@ -41,7 +42,7 @@ wrAIter/
 
 **Sentence level rules.** No Wh sentence starters, no em or en dashes, no curly quotes, no staccato fragmentation, no lazy extremes, active voice required. Length follows the thought. Crisp cuts filler. It does not chop every sentence short.
 
-**The unslop catalog.** Cutting AI tells and adding soul. The Adding soul section of SKILL.md keeps edits from landing sterile: opinions, varied rhythm, acknowledged complexity, first person, some mess, concrete specifics. See references/unslop.md for the numbered catalog applied in full.
+**The unslop catalog.** Cutting AI tells and adding soul. The Core stance and Everyday editing method sections of SKILL.md keep edits from landing sterile: opinions, varied rhythm, acknowledged complexity, first person, some mess, concrete specifics. See references/unslop.md for the full numbered catalog with examples.
 
 **What it refuses to do.** It never invents a fact, number, date, quote, or citation to make a vague sentence concrete. It calibrates to your own writing sample when you give it one, and the sample outranks the skill's style rules, except the punctuation bans on dashes and curly quotes. Before flagging anything it checks the finding against references/false-positives.md, because polish, formal vocabulary, and a lone em dash are not evidence of a model.
 

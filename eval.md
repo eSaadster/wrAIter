@@ -18,6 +18,9 @@ For detect requests, make sure the response names each pattern found with a quot
 10. Are genuinely tangled sentences fixed while clear spoken cadence, fragments, and changes of pace remain intact?
 11. Does the edit make the minimum effective change? Can the writer recognize the edited draft as their own voice?
 12. Would the edited draft sound natural if read aloud to a sharp colleague?
+13. Are mannered metaphors replaced with literal statements when a literal phrase says it cleaner?
+14. Are physical verbs used for abstract processes where they fit ("stripped back", "bolted on")?
+15. In prose that mixes commentary and facts, are facts, limits, and numbers stated with STE clarity while commentary speaks normally?
 
 ## No fabrication
 
@@ -103,7 +106,7 @@ For detect requests, make sure the response names each pattern found with a quot
 
 ## Final read
 
-1. Was the edit checked directly against this file without requiring separate editor and evaluator agents?
+1. Was the edit checked against the self-check in `SKILL.md` (and against this file for a formal audit)?
 2. Does the draft avoid robotic symmetry, repeated sentence shapes, and stacked punchy fragments?
 3. Would the writer recognize the edited draft as their own voice?
 4. Would the edited draft sound natural if read to a sharp colleague?

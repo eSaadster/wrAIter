@@ -86,7 +86,7 @@ Excitement comes from concrete detail. Adjectives about excitement kill it.
 
 **After:** "Your team connects their tools in one place. The data flows without the weekly export dance."
 
-Name the thing that happens. Skip the promise about how great it is.
+Name the thing that happens. Skip the promise about how great it is. Prefer literal statements over decorative metaphors ("a parameter worth varying", not "a dial worth turning") and physical verbs over abstract ones ("stripped back", not "simplified").
 
 ---
 
@@ -184,9 +184,3 @@ Before you ship, tap the paragraph on the desk and ask:
 - Did I invent any facts, numbers, or quotes?
 - Any curly quotes, title case headings, or bold labels that restate the line? Make them straight, sentence case, and plain prose.
 - Does it end on a concrete point or a next action?
-
----
-
-## Summary
-
-Write like a person talking to another person. State the claim. Show the work. Name the human. Vary the rhythm. Cut the performance. Let the substance do the work.
