@@ -17,6 +17,7 @@ wrAIter/
 │   ├── phrases.md              # Extended catalog of phrases to remove (on demand)
 │   ├── structures.md           # Structural patterns and disguised foils (on demand)
 │   ├── examples.md             # Before and after transformations (on demand)
+│   ├── craft.md                # Drafting, stories, explainers, headlines, review passes (on demand)
 │   ├── false-positives.md      # What not to flag in Detect mode (on demand)
 │   ├── ste.md                  # ASD-STE100 Simplified Technical English (technical register)
 │   └── unslop.md               # Full numbered unslop AI-tell catalog (on demand)

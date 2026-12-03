@@ -38,6 +38,10 @@ Here is what I find interesting.
 
 Here is the problem though.
 
+Most people do not realize.
+
+Here is the part nobody is talking about.
+
 Any "here is what/this/that" construction is throat clearing before the point. Cut it and state the point.
 
 ## Emphasis Crutches
@@ -62,6 +66,10 @@ Make no mistake.
 
 Here is why that matters.
 
+Are you paying attention?
+
+You are not ready for this.
+
 ## Banned Outright
 
 These words signal AI slop on sight. Remove them unless they are part of a direct quote or specific jargon the draft genuinely needs.
@@ -73,6 +81,8 @@ robust. cutting-edge. paradigm shift. game changer. this is huge. this changes e
 tapestry. realm. beacon. multifaceted. meticulous. intricate. paramount. transformative.
 
 elevate. embark. supercharge. harness. ever-evolving.
+
+epistemic tension.
 
 pivotal. showcase. testament. underscore. vibrant. paradigm.
 
@@ -118,7 +128,7 @@ Avoid "Seamless." Say what happens.
 
 Avoid "Elevate." Say what gets better and by how much.
 
-Avoid "Future-proof," "10x your productivity," "the AI revolution," and empty "straightforward." State the specific durability, measured gain, or mechanism.
+Avoid "Future-proof," "10x your productivity," "the AI revolution," "in the age of AI," and empty "straightforward." State the specific durability, measured gain, or mechanism.
 
 Avoid "Deliverables." Use "What we ship."
 
@@ -163,6 +173,10 @@ With regard to.
 In order to.
 
 Going forward.
+
+Furthermore.
+
+Moreover.
 
 In this article.
 

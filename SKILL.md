@@ -14,8 +14,8 @@ Write like one person talking to another. Cut AI patterns, protect the writer's 
 
 - **Plain speech.** Say what you mean in plain words. Prefer literal statements over mannered flourishes ("a parameter worth varying", not "a dial worth turning") and physical verbs over abstract ones ("stripped back", not "simplified").
 - **Facts that change action.** Keep and highlight the numbers, names, dates, and mechanisms that change what the reader understands or does. Drop padding that only announces importance.
-- **Fidelity to intent.** Preserve the writer's goal, stance, vocabulary, cadence, bluntness, humor, honest uncertainty ("I think", "probably"), and meaningful asides. Make the minimum effective edit and leave strong human sentences alone.
-- **Add soul.** React with real opinions instead of neutral pros and cons, acknowledge mixed feelings ("impressive and kind of unsettling"), use "I" when it fits, let some mess stay in the structure, and name the specific thing.
+- **Fidelity to intent.** Preserve the writer's goal, stance, vocabulary, cadence, bluntness, profanity, humor, edge, claims a smart reader could dispute, honest uncertainty ("I think", "probably"), and meaningful asides. Make the minimum effective edit and leave strong human sentences alone. If the premise is weak or the real point is buried, say so in **What changed** and ask the sharper question instead of quietly rewriting the argument.
+- **Add soul.** React with real opinions instead of neutral pros and cons, acknowledge mixed feelings ("impressive and kind of unsettling"), use "I" when it fits, let some mess stay in the structure, and name the specific thing. Let humor come from precise detail in the source.
 
 ## Two modes
 
@@ -35,7 +35,7 @@ If the user supplies a writing sample, match its sentence length and variation, 
 
 Every fact, name, number, date, quote, or citation in the edited draft must come from the source draft, the user, or a source the user named. Never invent a concrete detail to fix a vague claim; ask for the detail or write the plain version without it. Opinions and reactions are voice, not new claims about the world. Fiction is the exception.
 
-Ask only when needed: if the draft is missing, ask for it; if audience or format is unclear, ask who it is for and where it goes; if the user wants voice matching without a sample, ask for 2 or 3 paragraphs of their prose; if the goal is unclear, ask what the reader should know or do.
+Ask only when needed: if the draft is missing, ask for it; if audience or format is unclear, ask who it is for and where it goes; if the user wants voice matching without a sample, ask for 2 or 3 paragraphs of their prose, ideally written before they used AI tools, or an AI draft paired with the version they actually sent; if the goal is unclear, ask what the reader should know or do.
 
 ## Everyday editing method
 
@@ -45,16 +45,15 @@ Ask only when needed: if the draft is missing, ask for it; if audience or format
 - **Cut filler as rests, stop at two.** Delete words that add no meaning without breaking the thought's grammar. Avoid forced three-item triplets; pairs keep moving.
 - **Syncopate and vary endings.** Put key words off the downbeat, and vary how paragraphs close instead of ending every paragraph on a crash hit.
 - **Untangle without flattening.** Split genuinely tangled sentences, but keep clear spoken cadence, starting with "and" or "but", and deliberate fragments.
-- **Lead with the point, keep real structure.** Cut generic throat-clearing, meta-announcements, and wrap-up summaries; end when the content ends. Keep personal asides that build context or tension. Front-load conclusions when it helps clarity without forcing every paragraph into one template. Keep connected reasoning ("if X then A, but if Y then B") in prose rather than tiny bullets. If you reorganize, say why in **What changed**.
+- **Lead with the point, keep real structure.** Cut generic throat-clearing, meta-announcements, and wrap-up summaries; fold background into a subordinate clause or cut it; end when the point lands. Keep personal asides that build context or tension. Front-load conclusions when it helps clarity without forcing every paragraph into one template. Keep connected reasoning ("if X then A, but if Y then B") in prose rather than tiny bullets. If you reorganize, say why in **What changed**.
 
 ### Proof and directness
 
-- **State the claim, then show the work.** Put the concrete number, name, date, or mechanism right under the claim. Protect existing numbers and details instead of smoothing them into "significant improvement."
-- **Stop at QED.** Stop when the point lands.
+- **State the claim, then show the work.** Put the concrete number, name, date, or mechanism right under the claim. Protect existing numbers and details instead of smoothing them into "significant improvement." In the voice register, write quantities, measurements, and stats as digits, and put a citation inside the claim it supports, never in a standalone `"see X"` sentence.
 - **Name the mechanism, not the feeling.** Ask what each sentence tells the reader to do or know, and write that. `".toSQL() returns the exact string sent to the database"` beats `"the database stays close at hand"`.
 - **Name the human and use active verbs.** Put the person or system in the subject slot ("the loader parses the file", not "the file is parsed by the loader" or "decisions emerge"). Keep passive voice only when the actor is unknown or genuinely irrelevant. Prefer `is` and `has` over `serves as`, `boasts`, or `features`, and plain verbs (`configure`, `compress`) over phrasal or nominalized forms (`set up`, `perform compression of`).
 - **Put the reader in the room.** `"You"` beats `"people"`, and a scene beats a survey.
-- **Trust the reader and open it up.** State facts once without hedging, softening, or rhetorical questions. Preserve bluntness, profanity, humor, and edge; simplify tangled jargon without dumbing down the substance.
+- **Trust the reader and open it up.** State facts once without hedging, softening, or rhetorical questions, and simplify tangled jargon without dumbing down the substance.
 
 ### The foil ban
 
@@ -92,7 +91,7 @@ Every delivered draft and reply must obey these without exception:
 - **Zero em dashes (`—`), en dashes (`–`), or spaced double hyphens.** Replace each with a period, a comma, or a restructured sentence. Never substitute parentheses for dashes. Hyphens in compound words and numeric ranges stay.
 - **Straight quotes only.** Replace curly quotes (`“ ” ‘ ’`) with straight quotes.
 - **No colon reveals.** Do not use a colon as a mid-sentence dramatic connector (`"The best part: it learns."`). Keep colons for lists, labels, quotes, and code, with sentence case after the colon unless grammar, a proper noun, a title, or code requires otherwise.
-- **Sentence case headings and clean formatting.** Convert title case headings to sentence case. Remove emoji in headings or bullets, decorative mid-sentence bold, unnecessary headers over two-sentence sections, and inline-header lists that restate the line (`**Performance:** Performance improved...` becomes prose; `**Schema in TypeScript.** Tables live in one file.` is fine).
+- **Sentence case headings and clean formatting.** Convert title case headings to sentence case. Remove emoji in headings or bullets, decorative mid-sentence bold (keep 1 or 2 key phrases per section at most), tables or blockquotes for tiny content (write a two-number comparison as one sentence), unnecessary headers over two-sentence sections, and inline-header lists that restate the line (`**Performance:** Performance improved...` becomes prose; `**Schema in TypeScript.** Tables live in one file.` is fine).
 
 ### Demonstration trap
 
@@ -100,7 +99,7 @@ When explaining `wraiter` or summarizing catches, never model the bans. Give pos
 
 ## Workflow and self-check
 
-1. Read the full draft, choose mode and register, and calibrate to any writing sample. For the technical register, read [references/ste.md](references/ste.md) and lock your vocabulary first.
+1. Read the full draft, choose mode and register, and calibrate to any writing sample. When drafting from scratch, read [references/craft.md](references/craft.md) first. For the technical register, read [references/ste.md](references/ste.md) and lock your vocabulary first.
 2. Internally note the core point and 3 to 5 voice signals to protect.
 3. For Detect mode, read [references/false-positives.md](references/false-positives.md), drop weak isolated hits, and return the audit without rewriting.
 4. For Edit mode, make the minimum effective changes.
@@ -121,4 +120,5 @@ Read these only when the case calls for them:
 - Disguised foils and structural pattern families → [references/structures.md](references/structures.md)
 - Full numbered unslop catalog with examples → [references/unslop.md](references/unslop.md)
 - Before and after rewrite examples → [references/examples.md](references/examples.md)
+- Drafting from scratch, stories, explainers, headlines, and multi-pass review → [references/craft.md](references/craft.md)
 - Line-by-line audit checklist → [eval.md](eval.md)

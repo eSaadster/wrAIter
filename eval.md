@@ -21,6 +21,8 @@ For detect requests, make sure the response names each pattern found with a quot
 13. Are mannered metaphors replaced with literal statements when a literal phrase says it cleaner?
 14. Are physical verbs used for abstract processes where they fit ("stripped back", "bolted on")?
 15. In prose that mixes commentary and facts, are facts, limits, and numbers stated with STE clarity while commentary speaks normally?
+16. If the premise is weak or the real point is buried, does **What changed** say so and ask the sharper question without rewriting the argument?
+17. Does the draft start where the content starts? If the first paragraph only warms up, is it cut?
 
 ## No fabrication
 
@@ -51,7 +53,7 @@ For detect requests, make sure the response names each pattern found with a quot
 3. Are importance puffery and weasel attribution replaced with plain facts and named sources, or flagged for the user when no source exists?
 4. Are fake-profound kicker lines deleted instead of rewritten into better metaphors?
 5. Are summary-recap endings cut so the piece ends on a concrete point, takeaway, or next action?
-6. Is formatting slop removed: Emoji headings, decorative bold, bullets that should be prose, headers over tiny sections?
+6. Is formatting slop removed: Emoji headings, decorative bold, more than 1 or 2 bold phrases per section, bullets that should be prose, tables or blockquotes for tiny content, headers over tiny sections?
 7. Are colon reveals rewritten as plain sentences, with colons kept for lists, labels, quotes, and code, and sentence case after them unless grammar, a proper noun, a title, or code requires otherwise?
 8. Is the draft free of em dashes, en dashes, and spaced double hyphens, with each one replaced by a period or a comma, never parentheses? No writing sample restores them.
 9. Are foil constructions removed? Does every claim stand on its own without a weakened neighbor?
@@ -76,6 +78,7 @@ For detect requests, make sure the response names each pattern found with a quot
 3. Is first person used where it fits in the writer's voice?
 4. Is some mess kept so the structure does not feel algorithmic?
 5. Are concrete things and numbers named instead of feelings?
+6. Is every claim a smart reader could dispute still there, with humor coming from precise detail in the source?
 
 ## Rhythm and proof
 
@@ -86,6 +89,7 @@ For detect requests, make sure the response names each pattern found with a quot
 5. Is syncopation present, with important words placed where the beat does not announce them?
 6. Does the proof stop at QED, with no unnecessary continuation after the point lands?
 7. Is every claim backed by the work underneath: numbers, names, dates, mechanisms?
+8. In the voice register, are quantities, measurements, and stats written as digits, and does each citation sit inside the claim it supports with no standalone "see X" sentence?
 
 ## Demonstration trap
 
